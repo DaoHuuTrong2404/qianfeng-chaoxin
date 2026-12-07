@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《千峰潮信》Nhịp Triều Nghìn Đỉnh Biếc | Tides of the Jade Peaks — 完结发布与国际传播主页</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-soft: #eef4f2;
+      --ink: #1b2429;
+      --muted: #526168;
+      --teal: #0f4c5c;
+      --celadon: #4a7c73;
+      --gold: #a97835;
+      --border: #d5e2df;
+      --shadow: 0 12px 32px rgba(15, 76, 92, 0.08);
+    }
+    body.dark {
+      --bg: #0f171a;
+      --surface: #162227;
+      --surface-soft: #1d2d33;
+      --ink: #e8efed;
+      --muted: #9eb3b8;
+      --teal: #5cb5b2;
+      --celadon: #7dc4b7;
+      --gold: #dfb36d;
+      --border: #2a3e46;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Serif SC", "Songti SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      transition: background .25s, color .25s;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #0b3945 0%, #165459 58%, #286661 100%);
+      color: #f6faf9;
+      padding: 28px 20px 24px;
+      border-bottom: 3px solid #c9994a;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .badge-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin-bottom: 12px; font-size: 13px; font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    .badge {
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+      font-weight: 600; letter-spacing: .2px;
+    }
+    .badge.complete { background: #1e7c5a; border-color: #7ee0b8; color: #ffffff; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; align-items: center;
+    }
+    h1.main-title {
+      margin: 0 0 6px; font-size: clamp(28px, 4vw, 42px); letter-spacing: 2px;
+      color: #fffdf7;
+    }
+    .sub-titles { font-size: 16px; color: #d4ebe6; margin-bottom: 12px; font-family: "Segoe UI", sans-serif; }
+    .meta-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px; margin-top: 14px; font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+    }
+    .meta-card {
+      background: rgba(8, 28, 34, 0.35); border: 1px solid rgba(255,255,255,0.16);
+      padding: 9px 12px; border-radius: 10px;
+    }
+    .meta-card span { display: block; font-size: 11px; color: #a7cfc7; text-transform: uppercase; }
+    .meta-card strong { color: #ffffff; font-weight: 600; }
+    .hero-art {
+      display: flex; gap: 10px; justify-content: flex-end; align-items: center;
+    }
+    .hero-art img {
+      width: 108px; height: 192px; object-fit: cover; border-radius: 10px;
+      border: 2px solid rgba(226, 200, 142, 0.7); box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      padding: 10px 20px; font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    .toolbar-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
+      padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13.5px;
+      transition: all .18s;
+    }
+    .tab-btn.active {
+      background: var(--teal); color: #ffffff; border-color: var(--teal);
+    }
+    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .ctrl-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 6px 11px; border-radius: 7px; cursor: pointer; font-size: 13px; text-decoration: none;
+    }
+    .ctrl-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .main-layout {
+      max-width: 1180px; margin: 24px auto; padding: 0 20px 56px;
+      display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start;
+    }
+    .sidebar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; box-shadow: var(--shadow);
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      max-height: 82vh; overflow-y: auto; position: sticky; top: 68px;
+    }
+    .sidebar h3 { margin: 0 0 10px; font-size: 14px; color: var(--teal); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .ch-item {
+      display: block; width: 100%; text-align: left; border: none; background: transparent;
+      color: var(--ink); padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 13.5px;
+      margin-bottom: 3px; line-height: 1.4;
+    }
+    .ch-item:hover { background: var(--surface-soft); }
+    .ch-item.active { background: var(--teal); color: #ffffff; font-weight: 600; }
+    .reader-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 36px 42px; box-shadow: var(--shadow); min-height: 520px;
+    }
+    .reader-head {
+      border-bottom: 2px solid var(--border); padding-bottom: 14px; margin-bottom: 24px;
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;
+    }
+    .reader-head h2 { margin: 0; font-size: 24px; color: var(--teal); }
+    .reader-stat { font-size: 13px; color: var(--muted); font-family: "Segoe UI", sans-serif; }
+    .reader-body p {
+      margin: 0 0 16px; text-align: justify; font-size: var(--font-sz, 17px);
+    }
+    .reader-body.zh p { text-indent: 2em; }
+    .reader-nav {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; gap: 12px; font-family: "Segoe UI", sans-serif;
+    }
+    .nav-btn {
+      padding: 10px 18px; border-radius: 9px; border: 1px solid var(--teal);
+      background: var(--surface-soft); color: var(--teal); font-weight: 600; cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: .4; cursor: default; }
+    .media-showcase {
+      margin-top: 28px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; box-shadow: var(--shadow);
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    .media-grid {
+      display: grid; grid-template-columns: 320px 1fr; gap: 26px; align-items: start;
+    }
+    video.trailer {
+      width: 100%; max-height: 570px; border-radius: 14px; background: #000;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+    }
+    .frames-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .frame-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-soft); }
+    .frame-box img { width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block; }
+    .frame-box p { margin: 0; padding: 7px 9px; font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .ai-note {
+      margin-top: 14px; padding: 11px 14px; border-radius: 10px;
+      background: var(--surface-soft); border-left: 4px solid var(--gold); font-size: 13px; color: var(--muted);
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .main-layout, .media-grid { grid-template-columns: 1fr; }
+      .hero-art { justify-content: flex-start; }
+      .sidebar { position: static; max-height: 280px; }
+      .reader-card { padding: 22px 18px; }
+      .frames-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="badge-row">
+        <span class="badge complete">✅ 网络连载状态：已完整完结（2026年12月7日）</span>
+        <span class="badge">2027宁波银行·天e网络文学大赛 · 专题作品赛道（宁波海洋文化）</span>
+        <span class="badge">中 · 越 · 英 三语跨海发布主页</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1 class="main-title">《千峰潮信》</h1>
+          <div class="sub-titles">
+            越南语：<em>Nhịp Triều Nghìn Đỉnh Biếc</em> &nbsp;|&nbsp; 英语：<em>Tides of the Jade Peaks</em>
+          </div>
+          <p style="margin:0;color:#e0f1ee;font-size:14.5px;max-width:720px;">
+            八百年宋代上林湖越窑“秘色青瓷”暗刻潮尺，连接越南海防与宁波三江口庆安会馆；
+            梅山港区远控桥吊、穿山海铁联运与象山石浦开渔节交汇风浪夜，共证“宁迟一潮，不负一信”的人海共生传奇。
+          </p>
+          <div class="meta-strip">
+            <div class="meta-card"><span>作者 / 笔名</span><strong>Đào Hữu Trọng（笔名：陶友仲）</strong></div>
+            <div class="meta-card"><span>中文全本字数</span><strong id="meta-cjk">纯汉字 29,867 字（全12章完结）</strong></div>
+            <div class="meta-card"><span>跨海传播版本</span><strong>中文原著 + 越语全译 + 英语国际版</strong></div>
+            <div class="meta-card"><span>IP视觉转化</span><strong>10集竖屏微短剧 + 58秒AI先导片</strong></div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/scene_02.jpg" alt="宋代越窑秘色青瓷合璧" />
+          <img src="assets/scene_03.jpg" alt="宁波梅山智慧绿色港口" />
+          <img src="assets/scene_05.jpg" alt="象山石浦千帆开渔" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar">
+    <div class="toolbar-inner">
+      <div class="tabs">
+        <button class="tab-btn active" data-lang="zh" onclick="switchLang('zh')">🇨🇳 简体中文全文 (12章全)</button>
+        <button class="tab-btn" data-lang="vi" onclick="switchLang('vi')">🇻🇳 Bản Tiếng Việt (Trọn bộ 12 chương)</button>
+        <button class="tab-btn" data-lang="en" onclick="switchLang('en')">🌍 English International Edition</button>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn" onclick="changeFont(-1)">A-</button>
+        <button class="ctrl-btn" onclick="changeFont(1)">A+</button>
+        <button class="ctrl-btn" onclick="document.body.classList.toggle('dark')">🌓 昼夜模式</button>
+        <a class="ctrl-btn" id="release-link" href="https://github.com/DaoHuuTrong2404/qianfeng-chaoxin/releases/tag/v1.0.0" target="_blank">📦 参赛材料归档下载</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-layout">
+    <aside class="sidebar">
+      <h3 id="sidebar-title">章节目录（已完结）</h3>
+      <div id="chapter-list"></div>
+    </aside>
+
+    <div>
+      <article class="reader-card">
+        <div class="reader-head">
+          <h2 id="ch-title">正在加载章节内容...</h2>
+          <span class="reader-stat" id="ch-stat"></span>
+        </div>
+        <div class="reader-body zh" id="ch-body"></div>
+        <div class="reader-nav">
+          <button class="nav-btn" id="btn-prev" onclick="stepChapter(-1)">← 上一章 / Prev</button>
+          <button class="nav-btn" id="btn-next" onclick="stepChapter(1)">下一章 / Next →</button>
+        </div>
+      </article>
+
+      <section class="media-showcase" id="media-section">
+        <h2 style="margin:0 0 6px;color:var(--teal);font-size:21px;">🎬 《千峰潮信》9:16 竖屏AI微短剧先导片 & 视觉分镜展播</h2>
+        <p style="margin:0 0 18px;font-size:14px;color:var(--muted);">
+          Vertical 9:16 Micro-Drama Teaser (58.29s · 1080×1920) &amp; Six-Act Storyboard Preview
+        </p>
+        <div class="media-grid">
+          <div>
+            <video class="trailer" controls playsinline preload="metadata" poster="assets/scene_02.jpg" src="assets/trailer_9x16.mp4"></video>
+            <div class="ai-note">
+              <strong>AI辅助说明：</strong> 原著小说《千峰潮信》12章及10集微短剧剧本均为作者原创；本58秒先导片视频关键帧、动态运镜与中文双人旁白采用合规AI工具辅助合成制作，片头顶部及片尾均已显著标注。
+            </div>
+          </div>
+          <div class="frames-grid" id="frames-grid"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let DATA = null;
+    let curLang = 'zh';
+    let curIdx = 0;
+    let fontSize = 17;
+
+    function getQuery() {
+      const p = new URLSearchParams(window.location.search);
+      return {
+        lang: ['zh', 'vi', 'en'].includes(p.get('lang')) ? p.get('lang') : 'zh',
+        ch: Math.max(0, parseInt(p.get('ch') || '0', 10) || 0)
+      };
+    }
+
+    function changeFont(delta) {
+      fontSize = Math.min(23, Math.max(14, fontSize + delta));
+      document.documentElement.style.setProperty('--font-sz', fontSize + 'px');
+    }
+
+    function switchLang(lang, idx = 0) {
+      curLang = lang;
+      const list = DATA[lang];
+      curIdx = Math.min(Math.max(0, idx), list.length - 1);
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      const titles = {
+        zh: '简体中文全本目录（12章全·已完结）',
+        vi: 'Mục Lục Tiếng Việt (Trọn bộ 12 chương)',
+        en: 'English International Dossier & Chapters'
+      };
+      document.getElementById('sidebar-title').textContent = titles[lang];
+      renderSidebar();
+      renderChapter();
+      const url = new URL(window.location);
+      url.searchParams.set('lang', curLang);
+      url.searchParams.set('ch', curIdx);
+      window.history.replaceState({}, '', url);
+    }
+
+    function renderSidebar() {
+      const box = document.getElementById('chapter-list');
+      box.innerHTML = '';
+      DATA[curLang].forEach((item, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'ch-item' + (i === curIdx ? ' active' : '');
+        btn.textContent = item.title;
+        btn.onclick = () => {
+          curIdx = i;
+          renderSidebar();
+          renderChapter();
+          const url = new URL(window.location);
+          url.searchParams.set('lang', curLang);
+          url.searchParams.set('ch', curIdx);
+          window.history.replaceState({}, '', url);
+          window.scrollTo({ top: 180, behavior: 'smooth' });
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderChapter() {
+      const item = DATA[curLang][curIdx];
+      document.getElementById('ch-title').textContent = item.title;
+      document.getElementById('ch-stat').textContent = curLang === 'zh'
+        ? `本章纯汉字 ${item.cjk.toLocaleString()} 字 · 全书已完结`
+        : `${item.words.toLocaleString()} words · Completed Edition`;
+      const body = document.getElementById('ch-body');
+      body.className = 'reader-body ' + curLang;
+      body.innerHTML = '';
+      item.paragraphs.forEach(text => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        body.appendChild(p);
+      });
+      document.getElementById('btn-prev').disabled = curIdx <= 0;
+      document.getElementById('btn-next').disabled = curIdx >= DATA[curLang].length - 1;
+    }
+
+    function stepChapter(delta) {
+      const next = curIdx + delta;
+      if (next >= 0 && next < DATA[curLang].length) {
+        curIdx = next;
+        renderSidebar();
+        renderChapter();
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      }
+    }
+
+    fetch('data/novel_data.json')
+      .then(r => r.json())
+      .then(d => {
+        DATA = d;
+        document.getElementById('meta-cjk').textContent = `纯汉字 ${d.meta.cjk_count.toLocaleString()} 字（序章+12章+后记完结）`;
+        const fg = document.getElementById('frames-grid');
+        d.frames.forEach(fr => {
+          const card = document.createElement('div');
+          card.className = 'frame-box';
+          card.innerHTML = `<img src="${fr.img}" alt="${fr.title}" loading="lazy"><p>${fr.title}<br><span style="color:var(--muted);font-weight:400">${fr.en}</span></p>`;
+          fg.appendChild(card);
+        });
+        const q = getQuery();
+        switchLang(q.lang, q.ch);
+      });
+  </script>
+</body>
+</html>
